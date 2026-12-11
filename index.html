@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Membership Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gym Membership Management System</h1>
+
+        <form id="memberForm">
+            <input type="hidden" id="memberID">
+
+            <div class="form-grid">
+                <label>First Name
+                    <input type="text" id="firstName" required>
+                </label>
+                <label>Last Name
+                    <input type="text" id="lastName" required>
+                </label>
+                <label>Age
+                    <input type="text" id="age" required>
+                </label>
+                <label>Membership Plan
+                    <select id="membershipPlan" required>
+                        <option value="">Select Plan</option>
+                        <option value="Monthly">Monthly - ₱1,000</option>
+                        <option value="Quarterly">Quarterly - ₱2,700</option>
+                        <option value="Annual">Annual - ₱9,600</option>
+                    </select>
+                </label>
+            </div>
+
+            <fieldset>
+                <legend>Gender</legend>
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preferred Workout Schedule</legend>
+                <label><input type="radio" name="schedule" value="Morning" required> Morning</label>
+                <label><input type="radio" name="schedule" value="Afternoon"> Afternoon</label>
+                <label><input type="radio" name="schedule" value="Evening"> Evening</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Additional Services</legend>
+                <label><input type="checkbox" name="services" value="Personal Trainer"> Personal Trainer (₱500)</label>
+                <label><input type="checkbox" name="services" value="Locker Rental"> Locker Rental (₱200)</label>
+                <label><input type="checkbox" name="services" value="Fitness Assessment"> Fitness Assessment (₱300)</label>
+            </fieldset>
+
+            <div class="buttons">
+                <button type="submit" id="saveButton">Add Member</button>
+                <button type="button" onclick="clearForm()">Clear Form</button>
+            </div>
+        </form>
+
+        <div class="tools">
+            <label>Search by Member ID
+                <input type="number" id="searchID" placeholder="Enter Member ID">
+            </label>
+            <button type="button" onclick="searchMember()">Search</button>
+            <button type="button" onclick="displayMembers()">Show All</button>
+            <button type="button" onclick="showCount()">Count Members</button>
+            <button type="button" onclick="showCollection()">Total Collection</button>
+        </div>
+
+        <p id="message"></p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Full Name</th><th>Age</th><th>Plan</th>
+                        <th>Gender</th><th>Schedule</th><th>Services</th>
+                        <th>Total Payment</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTable"></tbody>
+            </table>
+        </div>
+        <p id="summary"></p>
+    </div>
+
+    <script src="GymMember.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
